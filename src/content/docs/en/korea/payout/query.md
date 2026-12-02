@@ -26,10 +26,17 @@ description: Query a payout order
 | sign            | String | yes      | -      | Signature             |
 
 
+```json title="Request Example"
+{
+  "merchantOrderNo": "OrderNoExample",
+  "sign": "YOUR_SIGN"
+}
+```
+
 ### Response Parameters
 
 
-| 参数              | 类型     | 必需  | 长度  | 描述                                                                                     |
+| Field | Type | Required | Length | Description |
 |-----------------|--------|-----|-----|----------------------------------------------------------------------------------------|
 | merchantOrderNo | String | yes | 32  | Merchant Order Number                                                                  |
 | tradeNo         | String | yes |     | Platform Order Number                                                                  |
@@ -44,12 +51,12 @@ description: Query a payout order
 | completeTime    | String | yes |     | Completion Time (in the current country's time zone, formatted as yyyy-MM-dd HH:mm:ss) |
 
 
-```json title = "Return example"
+```json title="Response Example"
 {
   "code": 200,
   "data": {
     "merchantOrderNo": "OrderNoExample",
-    "tradeNo": "TF2501010001MX0000000000000000",
+    "tradeNo": "TF2501010001KR0000000000000000",
     "amount": "1000.00",
     "status": 2,
     "serviceAmount": "15.00",
@@ -64,10 +71,23 @@ description: Query a payout order
 }
 ```
 
-```json title= "Example of Response for Non-Existent Order"
+### Error Codes
+
+| Error Code | Error Message | Handling |
+| --- | --- | --- |
+| 412 | Please try again later | Please try again later. |
+| 414 | * | Update the relevant parameter. |
+| 416 | Application not found | The appCode is invalid. Update it and retry. |
+| 417 | Merchant account not found | Merchant account not found. Please contact us. |
+| 418 | Merchant account is closed | The merchant account is closed. Please contact us. |
+| 434 | Merchant order not exist | Check the submitted merchant order number. |
+| 500 | Business Error | Please contact us. |
+
+```json title="Error Response Example"
 {
-    "code": 400,
-    "msg":"Order not found",
-    "traceId": "747bbf80261844ed85b809212aab0d81.85.17422898158610298"
+    "code": 416,
+    "data": null,
+    "msg": "Application not found",
+    "traceId": "0801113131dd4951a36d19022a31b303.94.17423567008990449"
 }
 ```

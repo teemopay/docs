@@ -89,3 +89,22 @@ description: Merchant queries the status of order
     "traceId": "0801113131dd4951a36d19022a31b303.94.17423567008990449"
 }
 ```
+
+### Error Codes
+
+| Error Code | Error Message | Handling |
+| --- | --- | --- |
+| 412 | Please try again later | Please try again later. |
+| 414 | * | Update the relevant parameter. |
+| 416 | Application not found | The appCode is invalid. Update it and retry. |
+| 434 | Merchant order not exist | Check the submitted merchant order number. |
+| 500 | Business Error | Please contact us. |
+
+```json title="Error Response Example"
+{
+    "code": 416,
+    "data": null,
+    "msg": "Application not found",
+    "traceId": "0801113131dd4951a36d19022a31b303.94.17423567008990449"
+}
+```

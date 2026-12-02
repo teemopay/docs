@@ -1,6 +1,6 @@
 ---
-title: Bank list
-description: The bank list supported by the payin
+title: Bank List
+description: The bank list supported by payouts
 ---
 
 | Bank Code | Bank Name       |

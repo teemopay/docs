@@ -1,6 +1,6 @@
 ---
-title: kyc bank list
-description: kyc银行编码
+title: KYC Bank List
+description: Bank codes for KYC authentication
 ---
 
 | bankCode | bankName |

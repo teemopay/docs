@@ -28,7 +28,7 @@ description: Receive a payout result callback
 | tradeNo         | String | Yes      |        | Platform's order number                                                               |
 | amount          | String | Yes      |        | Transaction amount                                                                    |
 | serviceAmount   | String | Yes      |        | Service fee (e.g., 18.02)                                                             |
-| status          | Int    | Yes      |        | Payout status: 2 = Success, 3 = Failure                                               |
+| status | Int | Yes |  | Payout status: 2 = Success, 3 = Failure, 4 = Refund |
 | errorCode       | Number | Yes      |        | Error code for failed transaction                                                     |
 | errorMessage    | String | Yes      |        | Error message (see table below)                                                       |
 | completeTime    | String | Yes      |        | Completion time in local time zone, format: yyyy-MM-dd HH:mm:ss  |
@@ -36,54 +36,67 @@ description: Receive a payout result callback
 
 
 
-```json title= Success Callback Example
-
+```json title="Success Callback Example"
 {
-  "merchantOrderNo": "OrderNoExample",
-  "tradeNo": "TF2501010001PK0000000000000000",
-  "amount": "1000.00",
-  "serviceAmount": "25.50",
-  "status": 2,
-  "errorCode": null,
-  "errorMessage": null,
-  "completeTime": "2025-05-01 00:00:00",
-  "sign": "TEEMO_SIGN"
+    "merchantOrderNo": "OrderNoExample",
+    "tradeNo": "TF2501010001KR0000000000000000",
+    "amount": "1000.00",
+    "serviceAmount": "10.50",
+    "status": 2,
+    "errorCode": null,
+    "errorMessage": null,
+    "completeTime": "2025-05-01 00:00:00",
+    "sign": "TEEMO_SIGN"
+
 }
 ```
 
 
-```json title= Failure Callback Example
+```json title="Failure Callback Example"
 {
-  "merchantOrderNo": "OrderNoExample",
-  "tradeNo": "TF2501010001PK0000000000000000",
-  "amount": null,
-  "serviceAmount": null,
-  "status": 3,
-  "errorCode": 1004,
-  "errorMessage": "Wallet limit exceeded, kindly contact user to upgrade or restore limit.",
-  "completeTime": "2025-05-01 00:00:00",
-  "sign": "TEEMO_SIGN"
+    "merchantOrderNo": "OrderNoExample",
+    "tradeNo": "TF2501010001KR0000000000000000",
+    "amount": null,
+    "serviceAmount": null,
+    "status": 3,
+    "errorCode": 9999,
+    "errorMessage": "Others",
+    "completeTime": "2025-05-01 00:00:00",
+    "sign": "TEEMO_SIGN"
+
+}
+```
+
+```json title="Refund Callback Example"
+{
+    "merchantOrderNo": "OrderNoExample",
+    "tradeNo": "TF2501010001KR0000000000000000",
+    "amount": "1000.00",
+    "serviceAmount": "10.50",
+    "status": 4,
+    "errorCode": 1000,
+    "errorMessage": "The account does not exist or is restricted",
+    "completeTime": "2025-05-01 00:00:00",
+    "sign": "TEEMO_SIGN"
+
 }
 ```
 
 ### Error Message Description
 
-| errorCode | errorMessage                                                                                                                  | Notes                                                                                                                 |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| 1003      | Multiple failures within 30 minutes. Kindly refer to the previous reason, contact the user to change the card or retry later. | "Previous reason" refers to the reason for the last two failures. Decide whether to retry or change card accordingly. |
-| 1004      | Wallet limit exceeded, kindly contact user to upgrade or restore limit.                                                       | Daily/monthly/yearly wallet limit exceeded (EP/JZ)                                                                    |
-| 1005      | Transaction amount exceeds limit, kindly retry within allowed range.                                                          | Amount limit exceeded (e.g., range is 100–50000)                                                                      |
-| 1006      | Wallet account frozen, kindly contact user to change card and retry.                                                          | Wallet restricted by risk control (frozen, dormant, temporary hold)                                                   |
-| 1007      | Wallet account abnormal, kindly contact user to verify account and retry.                                                     | Incorrect wallet info (e.g., wrong card number or CNIC, unverified)                                                   |
-| 1008      | Request field error, kindly verify and retry.                                                                                 | Technical parameter error, not as per documentation                                                                   |
-| 1009      | Channel request error, technicians will fix ASAP.                                                                             | System under maintenance                                                                                              |
-| 1010      | Unstable network, kindly retry later.                                                                                         | Network fluctuation                                                                                                   |
-| 1011      | Parameter validation error, kindly verify and retry.                                                                          | Technical parameter error, not as per documentation                                                                   |
-| 1012      | Payment method error, kindly select the right way and try again.                                                              | Distinguish between wallet and bank account                                                                           |
-| 1013      | Invalid receiver information, kindly verify and retry.                                                                        | Invalid user input                                                                                                    |
-| 1014      | Account inexist or CNIC mismatch, kindly verify or register wallet then retry.                                                | Incorrect wallet info (e.g., wrong card number or CNIC, unverified)                                                   |
-| 1015      | Insufficient balance, kindly contact user to recharge and retry.                                                              | Not enough balance                                                                                                    |
-| 9999      | Others                                                                                                                        | Unknown issue due to insufficient info from the bank                                                                  |
+| errorCode | errorMessage | Notes |
+| --- | --- | --- |
+| 1000 | The account does not exist or is restricted | Ask the user to use a different bank account. |
+| 1001 | Return | The payment has been refunded. After receiving the callback, the payout may be retried within 24 hours of the original request. |
+| 1002 | Channel server fluctuations | The channel is unstable. Retry after 10 minutes. |
+| 1004 | Wallet limit exceeded, kindly contact user to upgrade or restore limit. | The recipient account has exceeded its daily, monthly, or yearly limit. |
+| 1005 | Transaction amount exceeds limit, kindly retry within allowed range. | The requested amount exceeds the limit. |
+| 1007 | Abnormal user account , kindly contact user to verify account and retry. | The user information is incorrect. |
+| 1010 | Unstable network, kindly retry later. | The channel is unstable. |
+| 1011 | Parameter validation error, kindly verify and retry. | The submitted parameters do not meet the documentation requirements. |
+| 1012 | Payment method error, kindly select the right way and try again. | Incorrect payment method. Distinguish between wallet accounts and bank accounts. |
+| 1016 | Refund by the recipient or the recipient's bank，kindly contact user to verify account | The bank rejected the payment. Ask the user to update their account details and retry. |
+| 9999 | Others | Unknown error. |
 
 ### Callback Response
 

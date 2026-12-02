@@ -51,17 +51,6 @@ description: Receive a payin result callback
 }
 ```
 
-### errorMsg Explanation:
-
-| `errorMsg` Message                                                   | Description                    |
-| -------------------------------------------------------------------- | ------------------------------ |
-| Transaction amount exceeds limit, kindly retry within allowed range. | Requested amount exceeds limit |
-| Channel request error, technicians will fix ASAP.                    | Channel under maintenance      |
-| Unstable network, kindly retry later.                                | Channel/network is unstable    |
-| Parameter validation error, kindly verify and retry.                 | Invalid request parameters     |
-
-
-
 ### Callback Response
 
 | Field   | Type   | Required | Description                                                     |
