@@ -44,7 +44,7 @@ description: 商户创建收银台
 | expirationTime  | String | 否  |     | 页面过期时间 【最小一天,最长七天 毫秒级时间戳 eg:1735660800000】                                                     |
 | idType          | String | 否  | 32  | 如果传输会携带到页面上；身份证类型: CC(6-10位数;身份证)、CE(6-10位数)、NIT(9位数;税号)、PA(9位数;护照)                            |
 | idCardNumber    | String | 否  | 50  | 如果传输会携带到页面上；身份证号码: CC 10位数、CE 6-10位数、NIT 9位数、PA 数字加字母   </br> 若 idCardNumber 不为空，则必须填写 idType。 |
-| realName        | String | 否  | 64  | 如果传输会携带到页面上；用户姓名                                                                               |
+| realName        | String | 否  | 255 | 如果传输会携带到页面上；用户姓名                                                                               |
 | phone           | String | 否  | 50  | 如果传输会携带到页面上；10位数字以3开头；如果是钱包支付则传输钱包账号                                                           |
 | email           | String | 否  | 50  | 如果传输会携带到页面上；付款人邮箱; 务必符合正则表达式                                                                   |
 | remark          | String | 否  |     | 如果传输会携带到页面上；订单备注                                                                               |
