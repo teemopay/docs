@@ -115,7 +115,7 @@ description: Merchant requests to create a payout order
 | 426 | merchant order duplicate | This application already has a payout with this merchant order number. |
 | 427 | The callback notification address for collection must not be empty. | Provide `callbackUrl` or configure a payout callback URL for this application. |
 | 431 | The bank code does not supported. | Check the [bank code](/en/vietnam/payout/bank/) for bank transfers or the selected wallet’s `bankCode` for wallet payouts. |
-| 432 | The account does not exist or is restricted | Check the recipient account.<br/>You can <span style="color: red;">retry</span> after updating `bankAccount`. |
+| 432 | The account does not exist or is restricted | Check the recipient account. The original account is disabled for 24 hours. Do not resubmit the payout to that account during this period.<br/>You can <span style="color: red;">retry</span> after updating `bankAccount`. |
 | 438 | phone number must start with 0 | Enter a 10-digit mobile number starting with `0` in `phone`. |
 | 455 | The account type error. | Check `accountType`. Use `2101` for bank transfers or `2102` for wallet payouts. |
 | 462 | This request failed due to blacklist blocking | Contact support to find out why the request was blocked. |

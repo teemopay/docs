@@ -101,7 +101,7 @@ description: Merchant requests to create a payout order
 | 425 | Insufficient merchant balance | Top up your merchant balance.<br/>You can retry once the available balance covers the payout amount and fees. |
 | 426 | merchant order duplicate | This application already has a payout with this merchant order number. |
 | 427 | The callback notification address for collection must not be empty. | Provide `callbackUrl` or configure a payout callback URL for this application. |
-| 432 | The account does not exist or is restricted | Check the recipient account.<br/>You can <span style="color: red;">retry</span> after updating `bankAccount`. |
+| 432 | The account does not exist or is restricted | Check the recipient account. The original account is disabled for 24 hours. Do not resubmit the payout to that account during this period.<br/>You can <span style="color: red;">retry</span> after updating `bankAccount`. |
 | 438 | account must start with 3 | When `accountType` is `203`, `bankAccount` must start with `3`. |
 | 440 | Phone number length error | When `accountType` is `203`, enter the 10-digit mobile number in `bankAccount`. |
 | 462 | This request failed due to blacklist blocking | Contact support to find out why the request was blocked. |

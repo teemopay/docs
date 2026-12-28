@@ -115,7 +115,7 @@ description: 商户请求创建一个代付订单
 | 426 | merchant order duplicate | 该应用下已存在相同的商户订单号。 |
 | 427 | The callback notification address for collection must not be empty. | 请填写 `callbackUrl`，或为当前应用配置代付回调地址。 |
 | 431 | The bank code does not supported. | 银行转账请核对[银行编码](/zh/vietnam/payout/bank/)。钱包代付请核对所选钱包的 `bankCode`。 |
-| 432 | The account does not exist or is restricted | 请核对收款账户。<br/>修改 `bankAccount` 后可以<span style="color: red;">重试</span>。 |
+| 432 | The account does not exist or is restricted | 请核对收款账户。原收款账户禁用 24 小时，期间不可向该账户重新提交代付。<br/>修改 `bankAccount` 后可以<span style="color: red;">重试</span>。 |
 | 438 | phone number must start with 0 | `phone` 必须为以 `0` 开头的 10 位手机号。 |
 | 455 | The account type error. | 请核对 `accountType`。银行转账为 `2101`，电子钱包为 `2102`。 |
 | 462 | This request failed due to blacklist blocking | 请联系我们核实黑名单拦截原因。 |

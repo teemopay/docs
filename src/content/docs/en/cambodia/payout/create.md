@@ -115,7 +115,7 @@ description: Merchant requests to create a payout order
 | 426 | merchant order duplicate | This application already has a payout with this merchant order number. |
 | 427 | The callback notification address for collection must not be empty. | Provide `callbackUrl` or configure a payout callback URL for this application. |
 | 431 | The bank code does not supported. | Check `bankCode` against the list of supported banks. |
-| 432 | The account does not exist or is restricted | Check the recipient account.<br/>You can <span style="color: red;">retry</span> after updating `bankAccount`. |
+| 432 | The account does not exist or is restricted | Check the recipient account. The original account is disabled for 24 hours. Do not resubmit the payout to that account during this period.<br/>You can <span style="color: red;">retry</span> after updating `bankAccount`. |
 | 445 | Amount must be an integer | When `accountType` is `2001`, enter a whole number of KHR in `amount`. |
 | 455 | The account type error. | Use an `accountType` listed on this page. |
 | 462 | This request failed due to blacklist blocking | Contact support to find out why the request was blocked. |

@@ -99,7 +99,7 @@ description: Merchant requests to create a payout order
 | 425 | Insufficient merchant balance | Top up your merchant balance.<br/>You can retry once the available balance covers the payout amount and fees. |
 | 426 | merchant order duplicate | This application already has a payout with this merchant order number. |
 | 427 | The callback notification address for collection must not be empty. | Provide `callbackUrl` or configure a payout callback URL for this application. |
-| 432 | The account does not exist or is restricted | Check the recipient account.<br/>You can <span style="color: red;">retry</span> after updating `bankAccount`. |
+| 432 | The account does not exist or is restricted | Check the recipient account. The original account is disabled for 24 hours. Do not resubmit the payout to that account during this period.<br/>You can <span style="color: red;">retry</span> after updating `bankAccount`. |
 | 462 | This request failed due to blacklist blocking | Contact support to find out why the request was blocked. |
 | 473 | Merchant joint verification error:The payout switch is not open | Payouts are disabled. Contact support to enable them.<br/>Retry once the change takes effect. |
 | 473 | Merchant joint verification error:The order amount has exceeded the limit | The payout amount is outside the allowed range. Contact support to adjust the per-transaction limits.<br/>Retry once the new limits take effect. |

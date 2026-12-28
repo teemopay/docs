@@ -91,7 +91,7 @@ description: 商户请求创建一个代付订单
 | 425 | Insufficient merchant balance | 请补足商户可用余额。<br/>余额足以支付代付金额和手续费后，可以重试。 |
 | 426 | merchant order duplicate | 该应用下已存在相同的商户订单号。 |
 | 427 | The callback notification address for collection must not be empty. | 请填写 `callbackUrl`，或为当前应用配置代付回调地址。 |
-| 432 | The account does not exist or is restricted | 请核对收款地址。<br/>修改 `address` 后可以<span style="color: red;">重试</span>。 |
+| 432 | The account does not exist or is restricted | 请核对收款地址。原收款地址禁用 24 小时，期间不可向该地址重新提交代付。<br/>修改 `address` 后可以<span style="color: red;">重试</span>。 |
 | 462 | This request failed due to blacklist blocking | 请联系我们核实黑名单拦截原因。 |
 | 473 | Merchant joint verification error:The payout switch is not open | 代付功能未开启，请联系我们开通。<br/>配置生效后再重试。 |
 | 473 | Merchant joint verification error:The order amount has exceeded the limit | 订单金额超出单笔代付限额，请联系我们调整限额。<br/>新限额生效后再重试。 |
