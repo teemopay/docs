@@ -87,11 +87,14 @@ description: 商户接受一个代付结果的回调
 | 1004 | Wallet limit exceeded, kindly contact user to upgrade or restore limit.               | 收款账户超过日/月/年限额                  |
 | 1005 | Transaction amount exceeds limit, kindly retry within allowed range.                  | 请求金额超限                         |
 | 1007 | Abnormal user account , kindly contact user to verify account and retry.              | 用户信息错误                         |
-| 1010 | Unstable network, kindly retry later.                                                 | 通道波动                           |
+| 1010 | Unstable network, kindly retry later. | 网络不稳定或通道波动，可重新提交 |
 | 1011 | Parameter validation error, kindly verify and retry.                                  | 上传技术参数有误，未按文档要求                |
-| 1012 | Payment method error, kindly select the right way and try again.                      | 支付方式错误，注意区分钱包账户和银行账户           |
-| 1016 | Refund by the recipient or the recipient's bank，kindly contact user to verify account | 付款被银行拒绝，联系用户更新账户重试             |
-| 9999 | Others                                                                                | 未知异常                           |
+| 1012 | Temporary bank service disruption. Please retry in 2 hours. | 银行系统波动，建议2小时后重试，每小时重试1次 |
+| 1013 | Account limit exceeded. Please contact the user to change card or restore limit before retrying. | 收款账户超过限额，原账户将被禁用24小时，期间不可重新提交。建议联系用户更换银行卡，或待账户限额恢复后重新提交。 |
+| 1014 | Configuration error. Please contact the Operations team for assistance. | 配置异常，建议联系运营人员核实相关配置 |
+| 1016 | Recipient account error. Please contact the user to verify the account details or account type before retrying. | 收款账户信息异常或账户类型不匹配，请联系用户核实相关信息后重新提交。 |
+| 1017 | Account number error. Please verify the account details or change to another card (preferably CLABE) and retry. The account is disabled for 24 hours. | 账户信息异常，建议核实账户信息或更换银行卡（优先选择 CLABE 账户）。原账户将禁用24小时，期间不可重新提交。 |
+| 9999 | Others | 未知异常，暂时无法明确具体失败原因，建议稍后重新提交 |
 
 ### 回调返回
 
