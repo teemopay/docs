@@ -90,3 +90,9 @@ description: Merchant queries the status of order
   "traceId": "0801113131dd4951a36d19022a31b303.94.17423567008990449"
 }
 ```
+
+### Error Codes
+
+| Error Code | Error Message | Solution |
+| --- | --- | --- |
+| 412 | Business Error. Please contact the team for assistance. | A business error occurred. Please contact us.<br/>We recommend retrying the request. |

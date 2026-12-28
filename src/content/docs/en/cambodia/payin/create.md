@@ -92,7 +92,7 @@ description: Merchant requests to create a payment order
 
 | Error Code | Error Message                                                       | Handling Solution                              |
 |------------|---------------------------------------------------------------------|------------------------------------------------|
-| 412        | Please try again later                                              | Please try again later                         |
+| 412 | Business Error. Please contact the team for assistance. | A business error occurred. Please contact us.<br/>We recommend retrying the request. |
 | 414        | *                                                                   | Correct the corresponding parameter            |
 | 423        | This payment method is not supported                                | Check the documentation or contact us          |
 | 426        | merchant order duplicate                                            | Use a different merchant order number          |
@@ -100,7 +100,6 @@ description: Merchant requests to create a payment order
 | 466        | Payment method fee rate not configured.                             | Contact us to configure the payment fee rate   |
 | 473        | Merchant joint verification error: *                                | Contact us to check the merchant configuration |
 | 618        | This user is non‑KYC approved. Transaction amount cannot exceed the non‑KYC limit. | Complete KYC or reduce the transaction amount to within the non-KYC limit |
-| 500        | Business Error                                                      | Please contact us                              |
 
 ```json title="Error Response Example"
 {

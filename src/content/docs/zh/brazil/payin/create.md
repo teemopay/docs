@@ -101,7 +101,7 @@ description: 商户请求创建一个代收订单
 ### 错误码
 | 异常码       | 异常信息                                                                 | 处理方案                                               |
 |--------------|--------------------------------------------------------------------------|--------------------------------------------------------|
-| 412          | Please try again later                                                   | 请稍后重试                                             |
+| 412 | Business Error. Please contact the team for assistance. | 业务异常，请联系我们。<br/>建议重试。 |
 | 414          | *                                                                        | 更改对应参数                                           |
 | 423          | This payment method is not supported                                     | 对应支付方式不支持，请查阅文档，如存在则联系我们配置        |
 | 426          | merchant order duplicate                                                 | 请更换商户订单号                                       |
@@ -111,7 +111,6 @@ description: 商户请求创建一个代收订单
 | 476          | The id card number is error                                              | 证件号格式异常                                            |
 | 485          | The email format is invalid                                              | 邮箱格式异常，请更换邮箱                                 |
 | 486          | The phone format is invalid                                              | 手机号格式异常，请更换邮箱                               |
-| 500          | Business Error                                                           | 请联系我们                                             |
 
 ```json title=错误示例
 {

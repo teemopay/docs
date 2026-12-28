@@ -99,11 +99,10 @@ description: Merchant queries the status of order
 ### Error Codes
 | Error Code | Error Message               | Handling Solution           |
 |------------|-----------------------------|-----------------------------|
-| 412        | Please try again later      | Please try again later      |
+| 412 | Business Error. Please contact the team for assistance. | A business error occurred. Please contact us.<br/>We recommend retrying the request. |
 | 414        | *                           | Please change parameter     |
 | 416        | Application not found       | appCode error, please change |
 | 434        | Merchant order not exist    | Please check the order number |
-| 500        | Business Error              | Please contact us           |
 
 ```json title=Response Example
 {

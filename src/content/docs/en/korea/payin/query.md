@@ -91,11 +91,10 @@ description: Merchant queries the status of order
 
 | Error Code | Error Message            | Handling                                     |
 |------------|--------------------------|----------------------------------------------|
-| 412        | Please try again later   | Please try again later.                      |
+| 412 | Business Error. Please contact the team for assistance. | A business error occurred. Please contact us.<br/>We recommend retrying the request. |
 | 414        | *                        | Update the relevant parameter.               |
-| 416        | Application not found    | The appCode is invalid. Update it and retry. |
+| 416        | Application not found    | The appCode is invalid.<br/>Update it and retry. |
 | 434        | Merchant order not exist | Check the submitted merchant order number.   |
-| 500        | Business Error           | Please contact us.                           |
 
 ```json title="Error Response Example"
 {

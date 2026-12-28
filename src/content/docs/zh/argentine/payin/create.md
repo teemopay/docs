@@ -99,7 +99,7 @@ description: 商户请求创建一个代收订单
 
 | 异常码 | 异常信息                                                                | 处理方案                       |
 |-----|---------------------------------------------------------------------|----------------------------|
-| 412 | Please try again later                                              | 请稍后重试                      |
+| 412 | Business Error. Please contact the team for assistance. | 业务异常，请联系我们。<br/>建议重试。 |
 | 414 | *                                                                   | 更改对应参数                     |
 | 423 | This payment method is not supported                                | 对应支付方式不支持，请查阅文档，如存在则联系我们配置 |
 | 426 | merchant order duplicate                                            | 请更换商户订单号                   |
@@ -108,7 +108,6 @@ description: 商户请求创建一个代收订单
 | 466 | Payment method fee rate not configured.                             | 商户代收费率配置异常，请联系我们           |
 | 473 | Merchant joint verification error: *                                | 商户配置异常，请联系我们               |
 | 474 | The id card number must be 11 digits.                               | 证件号必须11位                   |
-| 500 | Business Error                                                      | 请联系我们                      |
 
 ```json title=返回示例
 {

@@ -87,7 +87,7 @@ description: Merchant creates a cashier order
 
 | Error Code | Error Message                                                                                                                                                           | Handling Solution                                           |
 |------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------|
-| 412        | Please try again later                                                                                                                                                  | Please try again later                                      |
+| 412 | Business Error. Please contact the team for assistance. | A business error occurred. Please contact us.<br/>We recommend retrying the request. |
 | 414        | *                                                                                                                                                                       | Please change the corresponding parameter                   |
 | 416        | Application not found                                                                                                                                                   | appCode error, please change                               |
 | 424        | This payment method is not configured                                                                                                                                   | Payment method not configured, please contact us            |
@@ -99,7 +99,6 @@ description: Merchant creates a cashier order
 | 478        | Invalid format for expireTime                                                                                                                                           | Use UTC timestamp                                           |
 | 479        | The id type is error (Example: DNI, CUIT, CUIL. It is recommended to use CUIT.)                                                                                         | Use one of (DNI, CUIT, CUIL), 【It is recommended to use CUIT】 |
 | 480        | ID card number error (DNI: must be 7–8 digits in length; CUIL: must be 11 digits in length; CUIT: must be 11 digits in length, with the first digit restricted to 2 or 3) | DNI (7 or 8 digits), CUIT (11 digits, first digit must be 2 or 3), CUIL (11 digits) |
-| 500        | Business Error                                                                                                                                                          | Please contact us                                           |
 
 ```json title= response example
 {

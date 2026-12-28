@@ -101,3 +101,9 @@ description: Merchant requests to create a payment order
   }
 }
 ```
+
+### Error Codes
+
+| Error Code | Error Message | Solution |
+| --- | --- | --- |
+| 412 | Business Error. Please contact the team for assistance. | A business error occurred. Please contact us.<br/>We recommend retrying the request. |

@@ -80,11 +80,11 @@ title: 悬账订单列表
 
 | 异常码  | 异常信息                                                                                                   | 处理方案                        |
 |------|--------------------------------------------------------------------------------------------------------|-----------------------------|
+| 412 | Business Error. Please contact the team for assistance. | 业务异常，请联系我们。<br/>建议重试。 |
 | 602  | Query range exceeds 31 days. Please query data month by month.                                         | endTime - beginTime 大于 31 天 |
 | 603  | The time cannot be later than the current time                                                         | 开始时间不能晚于当前时间                |
 | 604  | The start time of the application period cannot be later than the end time.                            | 开始时间不能晚于结束时间                |
 | 607  | Data older than 30 days cannot be queried via API. Please use the portal to export historical reports. | 超过30天的数据无法查询                |
-| 500  | Business Error                                                                                         | 业务异常 （请与我们联系）               |
 | 非200 | 其他异常                                                                                                   | 请与我们联系                      |
 
 ```json title=错误返回示例

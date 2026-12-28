@@ -138,3 +138,9 @@ description: Merchant requests to create a payment order
   "traceId": "30c38418a758434dba4da32fe73b5fd2.106.17833191761712117"
 }
 ```
+
+### Error Codes
+
+| Error Code | Error Message | Solution |
+| --- | --- | --- |
+| 412 | Business Error. Please contact the team for assistance. | A business error occurred. Please contact us.<br/>We recommend retrying the request. |

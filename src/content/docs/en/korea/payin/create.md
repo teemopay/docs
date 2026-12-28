@@ -174,14 +174,13 @@ description: Create a payin order
 
 | Error Code | Error Message                                                       | Handling                                                                                                           |
 |------------|---------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
-| 412        | Please try again later                                              | Please try again later.                                                                                            |
+| 412 | Business Error. Please contact the team for assistance. | A business error occurred. Please contact us.<br/>We recommend retrying the request. |
 | 414        | *                                                                   | Update the relevant parameter.                                                                                     |
 | 423        | This payment method is not supported                                | The payment method is not supported. Check the documentation; if the method is listed, contact us to configure it. |
 | 426        | merchant order duplicate                                            | Use a different merchant order number.                                                                             |
 | 427        | The callback notification address for collection must not be empty. | Configure a payin callback URL.                                                                                    |
 | 466        | Payment method fee rate not configured.                             | The merchant payin fee rate is not configured correctly. Please contact us.                                        |
 | 473        | Merchant joint verification error: *                                | The merchant configuration is invalid. Please contact us.                                                          |
-| 500        | Business Error                                                      | Please contact us.                                                                                                 |
 
 ```json title="Validation Error Response Example"
 {

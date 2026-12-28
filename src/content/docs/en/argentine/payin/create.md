@@ -94,7 +94,7 @@ description: Merchant requests to create a payment order
 
 | Error Code | Error Message                                                       | Handling Solution                                           |
 |------------|---------------------------------------------------------------------|-------------------------------------------------------------|
-| 412        | Please try again later                                              | Please try again later                                      |
+| 412 | Business Error. Please contact the team for assistance. | A business error occurred. Please contact us.<br/>We recommend retrying the request. |
 | 414        | *                                                                   | Please change the corresponding parameter                   |
 | 423        | This payment method is not supported                                | Payment method not supported, please check docs or contact us |
 | 426        | merchant order duplicate                                            | Please change merchant order number                         |
@@ -103,7 +103,6 @@ description: Merchant requests to create a payment order
 | 466        | Payment method fee rate not configured.                             | Merchant fee rate configuration error, please contact us    |
 | 473        | Merchant joint verification error: *                                | Merchant configuration error, please contact us             |
 | 474        | The id card number must be 11 digits.                               | ID number must be 11 digits                                 |
-| 500        | Business Error                                                      | Please contact us                                           |
 
 ```json title=Response Example
 {

@@ -187,6 +187,12 @@ Each repayment is identified by the paymentOrderNo field in the callback.
 }
 ```
 
+### Error Codes
+
+| Error Code | Error Message | Solution |
+| --- | --- | --- |
+| 412 | Business Error. Please contact the team for assistance. | A business error occurred. Please contact us.<br/>We recommend retrying the request. |
+
 ### errorMsg Description:
 
 | errorMsg                                                             | Description                      |

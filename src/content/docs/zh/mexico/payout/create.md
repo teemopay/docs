@@ -78,26 +78,42 @@ description: 商户请求创建一个代付订单
 }
 ```
 
-### 错误码
+### 网关异常错误码
 
-| 异常码 | 异常信息                                                                | 处理方案                   |
-|-----|---------------------------------------------------------------------|------------------------|
-| 412 | Please try again later                                              | 请稍后重试                  |
-| 414 | *                                                                   | 更改对应参数                 |
-| 417 | Merchant account not found                                          | 商户账户未找到，请联系我们          |
-| 421 | This payout method is not supported                                 | 不支持该代付方式               |
-| 425 | Insufficient merchant balance                                       | 商户账户余额不足               |
-| 426 | merchant order duplicate                                            | 请更换商户订单号               |
-| 427 | The callback notification address for collection must not be empty. | 未配置代收回调地址，请配置代收回调地址    |
-| 429 | The card number does not match the bank code.                       | 卡号与银行编码不匹配，请检查并更改      |
-| 430 | The card number length is incorrect.                                | 卡号长度异常，请检查并更改          |
-| 432 | *                                                                   | 卡号，银行号，支付方式匹配异常，请检查并更改 |
-| 455 | The account type error.                                             | 账户类型异常，请检查并更改          |
-| 462 | This request failed due to blacklist blocking                       | 进入黑名单，请更改参数，重新拉起       |
-| 473 | Merchant joint verification error: *                                | 商户配置异常，请联系我们           |
-| 481 | The bank account length is incorrect.（The card number is fixed at 16 digits.）                                                                    | 卡号长度异常                 |
-| 482 | The bank account does not meet the requirements.                                | 该银行账户不符合要求                 |
-| 500 | Business Error                                                      | 请联系我们                  |
+| 异常码 | 异常信息 | 处理方案 |
+| --- | --- | --- |
+| 401 | Header country error | 请将请求头 `country` 设为大写的 `MX`。 |
+| 401 | Header appCode not found | 请在请求头中填写应用编号。网关优先读取 `appCode`，为空时读取 `app_code`。 |
+| 401 | Header appCode is invalid, Expected length: 16 characters. Example: A2501030001MX001 | 请核对应用编号。长度须为 16 个字符，以 `A` 开头并包含国家代码 `MX`。 |
+| 401 | Header timestamp not found | 请检查请求头 `timestamp` 是否为空或无法解析为数字，填写当前的毫秒时间戳。 |
+| 401 | Header nonce not found | 请在请求头中填写随机字符串 `nonce`，签名时使用相同的值。 |
+| 401 | Nonce verify fail | 请检查该应用在 5 分钟内是否重复使用了同一个 `nonce`。每次请求应使用新的随机值。 |
+| 401 | app not set merchant public key | 请核对应用编号，并确认该应用已配置商户公钥。 |
+| 401 | sign verification failed | 请按[签名规则](/zh/guides/authentication/)核对参与签名的请求参数、请求头 `nonce` 和应用对应的密钥。 |
+| 413 | json parse error | 请检查请求体是否为格式正确的 JSON 对象。 |
+| 414 | sign is required | 请在 JSON 请求体的 `sign` 字段中填写签名，不能为空。 |
+| 415 | body empty | 请求体为空，请在请求体中提交代付参数。 |
+| 416 | gateway maintaining | 当前地区的支付网关正在维护，请关注平台通知。 |
+
+### 通用业务异常
+
+| 异常码 | 异常信息 | 处理方案 |
+| --- | --- | --- |
+| 412 | Business Error. Please contact the team for assistance. | 业务异常，请联系我们。<br/>建议重试。 |
+| 414 | 请求参数校验失败 | 请查看响应中的 `msg`，按提示补齐必填参数或修正参数值。 |
+| 417 | Merchant account not found | 请核对应用编号，并联系平台确认关联的商户账户。 |
+| 421 | This payout method is not supported | `accountType` 仅支持 `3`（借记卡）和 `40`（CLABE）。 |
+| 425 | Insufficient merchant balance | 请补足商户可用余额。<br/>余额足以支付代付金额和手续费后，可以重试。 |
+| 426 | merchant order duplicate | 该应用下已存在相同的商户订单号。 |
+| 427 | The callback notification address for collection must not be empty. | 请填写 `callbackUrl`，或为当前应用配置代付回调地址。 |
+| 430 | The card number length is incorrect. | CLABE 的 `bankAccount` 必须为 18 位数字。 |
+| 432 | The account does not exist or is restricted | 请核对收款账户。<br/>修改 `bankAccount` 后可以<span style="color: red;">重试</span>。 |
+| 462 | This request failed due to blacklist blocking | 请联系我们核实黑名单拦截原因。 |
+| 473 | Merchant joint verification error:The payout switch is not open | 代付功能未开启，请联系我们开通。<br/>配置生效后再重试。 |
+| 473 | Merchant joint verification error:The order amount has exceeded the limit | 订单金额超出单笔代付限额，请联系我们调整限额。<br/>新限额生效后再重试。 |
+| 473 | Merchant joint verification error:The merchant has not configured the corresponding payment method fee rate. | 当前代付方式或费率未配置，请联系我们完成配置。<br/>配置生效后再重试。 |
+| 473 | Merchant joint verification error:Transactions on the current account are restricted, please try again tomorrow. | 该收款账户已达当日交易笔数上限<br/>修改 `bankAccount` 后可以<span style="color: red;">重试</span>。如需使用原收款账户，请等到次日限额重置后再提交。 |
+| 481 | The bank account length is incorrect.（The card number is fixed at 16 digits.） | 借记卡的 `bankAccount` 必须为 16 位卡号。 |
 
 ```json title=返回示例
 {

@@ -62,11 +62,11 @@ title: Query suspense record by BankId
 | Error Code | Error Message                   | Handling Solution                                     |
 |------------|---------------------------------|-------------------------------------------------------|
 | 401        | INVALID_PARAMS                  | bankId length cannot exceed 64 characters             |
+| 412 | Business Error. Please contact the team for assistance. | A business error occurred. Please contact us.<br/>We recommend retrying the request. |
 | 700        | BANK_ID_ALREADY_CLAIMED_SUCCESS | bankId has already been claimed                       |
 | 701        | BANK_ID_NOT_EXIST               | The transmitted bankId does not exist                 |
 | 702        | SUSPENSE_ACCOUNT_STATUS_ERROR   | Suspense account status exception (Please contact us) |
 | 703        | ORDER_NOT_RECEIVED_YET          | Order has not been credited                           |
-| 500        | Business Error                  | Business exception (Please contact us)                |
 | Non-200    | Other exceptions                | Please contact us                                     |
 
 ```json title=Error Response Example

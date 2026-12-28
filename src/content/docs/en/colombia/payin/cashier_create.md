@@ -102,7 +102,7 @@ description: Merchant creates a cashier
 
 | Error Code | Error Message                                                       | Solution                                                                                             |
 |------------|---------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
-| 412        | Please try again later                                              | Please try again later                                                                               |
+| 412 | Business Error. Please contact the team for assistance. | A business error occurred. Please contact us.<br/>We recommend retrying the request. |
 | 414        | *                                                                   | Modify corresponding parameters                                                                      |
 | 416        | Application not found                                               | appCode error, please modify                                                                        |
 | 424        | This payment method is not configured                               | Collection method not configured, please contact us to configure the corresponding collection method |
@@ -111,7 +111,6 @@ description: Merchant creates a cashier
 | 445        | Amount must be an integer                                           | Amount must be an integer                                                                            |
 | 460        | The current payment method is unavailable.                          | Current collection method unavailable, please change                                                 |
 | 473        | Merchant joint verification error: *                                | Configuration error, please contact us                                                               |
-| 500        | Business Error                                                      | Please contact us                                                                                    |
 
 ```json title=Error Response Example
 {

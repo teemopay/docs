@@ -151,14 +151,13 @@ Default expiration time: 10 minutes
 
 | Code | Message | Resolution |
 |------|---------|------------|
-| 412 | Please try again later | Retry later |
+| 412 | Business Error. Please contact the team for assistance. | A business error occurred. Please contact us.<br/>We recommend retrying the request. |
 | 414 | * | Correct the corresponding parameter |
 | 423 | This payment method is not supported | Payment method not supported; check the docs or contact us to enable it |
 | 426 | merchant order duplicate | Change the merchant order number |
 | 427 | The callback notification address for collection must not be empty. | Configure a collection callback URL |
 | 466 | Payment method fee rate not configured. | Collection fee rate not configured; contact us |
 | 473 | Merchant joint verification error: * | Merchant configuration error; contact us |
-| 500 | Business Error | Contact us |
 
 **Error Response Example**
 ```json

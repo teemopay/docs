@@ -81,11 +81,11 @@ Specifically for the AR (Argentina) market, querying unprocessed suspense transa
 
 | Error Code | Error Message                                                                                          | Handling Solution                            |
 |------------|--------------------------------------------------------------------------------------------------------|----------------------------------------------|
+| 412 | Business Error. Please contact the team for assistance. | A business error occurred. Please contact us.<br/>We recommend retrying the request. |
 | 602        | Query range exceeds 31 days. Please query data month by month.                                         | endTime - beginTime > 31 days                |
 | 603        | The time cannot be later than the current time                                                         | Start time cannot be later than current time |
 | 604        | The start time of the application period cannot be later than the end time.                            | Start time cannot be later than end time     |
 | 607        | Data older than 30 days cannot be queried via API. Please use the portal to export historical reports. | Data older than 30 days cannot be queried    |
-| 500        | Business Error                                                                                         | Business exception (Please contact us)       |
 | Non-200    | Other exceptions                                                                                       | Please contact us                            |
 
 ```json title=Error Response Example

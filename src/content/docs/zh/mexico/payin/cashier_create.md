@@ -74,7 +74,7 @@ description: 商户创建收银台
 
 | 异常码 | 异常信息                                                                | 处理方案                  |
 |-----|---------------------------------------------------------------------|-----------------------|
-| 412 | Please try again later                                              | 请稍后重试                 |
+| 412 | Business Error. Please contact the team for assistance. | 业务异常，请联系我们。<br/>建议重试。 |
 | 414 | *                                                                   | 更改对应参数                |
 | 416 | Application not found                                               | appCode异常，请更改        |
 | 424 | This payment method is not configured                               | 代收方式未配置，请联系我们配置对应代收方式 |
@@ -84,7 +84,6 @@ description: 商户创建收银台
 | 464 | Mexican mobile phone numbers must be 10 digits.                     | 墨西哥手机号码校验为10位         |
 | 472 | Invalid format for expireTime. Allowed format: [number][m/h/d]      | 过期时间配置异常，请检查          |
 | 473 | Merchant joint verification error: *                                | 配置异常，请联系我们            |
-| 500 | Business Error                                                      | 请联系我们                 |
 
 ```json title=返回示例
 {

@@ -62,11 +62,11 @@ title: 根据凭证ID查询悬账流水
 | 异常码  | 异常信息                            | 处理方案            |
 |------|---------------------------------|-----------------|
 | 401  | INVALID_PARAMS                  | bankId长度不能超过64位 |
+| 412 | Business Error. Please contact the team for assistance. | 业务异常，请联系我们。<br/>建议重试。 |
 | 700  | BANK_ID_ALREADY_CLAIMED_SUCCESS | bankId已被认领      |
 | 701  | BANK_ID_NOT_EXIST               | 传输的bankId不存在    |
 | 702  | SUSPENSE_ACCOUNT_STATUS_ERROR   | 悬帐状态异常（请与我们联系）  |
 | 703  | ORDER_NOT_RECEIVED_YET          | 订单尚未入帐          |
-| 500  | Business Error                  | 业务异常 （请与我们联系）   |
 | 非200 | 其他异常                            | 请与我们联系          |
 
 ```json title=错误返回示例
