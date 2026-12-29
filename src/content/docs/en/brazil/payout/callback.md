@@ -29,7 +29,7 @@ description: Merchant receives a payout result callback
 | status          | Int    | yes      |        | Payment status: 2: Success 3: Failure 4: Refunded 5: Partially refunded                                                                                 |
 | refundNo        | Int    | yes      |        | The refund order number for this time is "T00X-", where X represents the number of refunds. For example, the first refund would be 1. T001-TF2501010001 |
 | refundAmount    | Int    | yes      |        | The amount of the current refund                                                                                                                        |
-| refundStatus    | Int    | yes      |        | The current refund status: 0 (partial refund) 1 (full refund)）                                                                                          |
+| refundStatus    | Int    | yes      |        | The current refund status:  1 (full refund)）2 (partial refund)                                                                                          |
 | refundTime      | Int    | yes      |        | The time for this refund                                                                                                                                |
 | completeTime    | String | yes      |        | Completion time: In the current country's time zone, in the format of yyyy-MM-dd HH:mm:ss                                                               |
 | errorCode       | number | yes      |        | Order failure status error code                                                                                                                         |
