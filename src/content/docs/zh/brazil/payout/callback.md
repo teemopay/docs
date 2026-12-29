@@ -51,7 +51,7 @@ description: 商户接受一个代付结果的回调
 }
 ```
 
-```json title=退整单款回调示例｜部分退款
+```json title=退整单款回调示例
 {
   "amount": "300",
   "merchantOrderNo": "OrderNoExample",
