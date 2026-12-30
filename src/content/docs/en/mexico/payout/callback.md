@@ -59,8 +59,8 @@ description: Receive a payout result callback
   "amount": null,
   "serviceAmount": null,
   "status": 3,
-  "errorCode": 1004,
-  "errorMessage": "Wallet limit exceeded, kindly contact user to upgrade or restore limit.",
+  "errorCode": 9999,
+  "errorMessage": "Others",
   "completeTime": "2025-05-01 00:00:00",
   "sign": "TEEMO_SIGN"
 }
@@ -68,24 +68,15 @@ description: Receive a payout result callback
 
 ### Error Message Description
 
-| errorCode | errorMessage                                                                                                                  | Notes                                                                                                                 |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| 1003      | Multiple failures within 30 minutes. Kindly refer to the previous reason, contact the user to change the card or retry later. | "Previous reason" refers to the reason for the last two failures. Decide whether to retry or change card accordingly. |
-| 1004      | Wallet limit exceeded, kindly contact user to upgrade or restore limit.                                                       | Daily/monthly/yearly wallet limit exceeded (EP/JZ)                                                                    |
-| 1005      | Transaction amount exceeds limit, kindly retry within allowed range.                                                          | Amount limit exceeded (e.g., range is 100–50000)                                                                      |
-| 1006      | Wallet account frozen, kindly contact user to change card and retry.                                                          | Wallet restricted by risk control (frozen, dormant, temporary hold)                                                   |
-| 1007      | Wallet account abnormal, kindly contact user to verify account and retry.                                                     | Incorrect wallet info (e.g., wrong card number or CNIC, unverified)                                                   |
-| 1008      | Request field error, kindly verify and retry.                                                                                 | Technical parameter error, not as per documentation                                                                   |
-| 1009      | Channel request error, technicians will fix ASAP.                                                                             | System under maintenance                                                                                              |
-| 1010 | Unstable network, kindly retry later. | The network or payment channel is unstable. You can resubmit the payout. |
-| 1011      | Parameter validation error, kindly verify and retry.                                                                          | Technical parameter error, not as per documentation                                                                   |
-| 1012 | Temporary bank service disruption. Please retry in 2 hours. | Bank service is temporarily disrupted. Retry after 2 hours, then once per hour if needed. |
-| 1013 | Account limit exceeded. Please contact the user to change card or restore limit before retrying. | The recipient account has exceeded its limit. The original account is disabled for 24 hours. Do not resubmit the payout to that account during this period. Ask the user for a different card, or wait until the account limit is restored before retrying. |
-| 1014 | Configuration error. Please contact the Operations team for assistance. | Contact the Operations team to check the configuration. |
-| 1015      | Insufficient balance, kindly contact user to recharge and retry.                                                              | Not enough balance                                                                                                    |
-| 1016 | Recipient account error. Please contact the user to verify the account details or account type before retrying. | The recipient account details are incorrect or the account type does not match. Confirm the details with the user before resubmitting the payout. |
-| 1017 | Account number error. Please verify the account details or change to another card (preferably CLABE) and retry. The account is disabled for 24 hours. | Verify the account details or use a different card. A CLABE account is preferred. The original account is disabled for 24 hours. Do not resubmit the payout to that account during this period. |
-| 9999 | Others | The cause of the failure is unknown. We recommend resubmitting the payout later. |
+| errorCode | errorMessage | Notes |
+| --------- | ------------ | ----- |
+| 1010 | Unstable network, kindly retry later. | **[Unlimited retries]** The payment provider's server or the network was unstable. You can resubmit the payout. |
+| 1012 | Temporary bank service disruption. Please retry in 2 hours. | **[Limited retries – 2-hour wait]** The bank's system is temporarily unavailable or the bank is experiencing connection issues. We recommend waiting 2 hours before the first retry, then retrying once per hour. **Limit retries to 5 in total.** |
+| 1013 | Account limit exceeded. Please contact the user to change card or restore limit before retrying. | **[No retries – account disabled for 24 hours]** The recipient account has exceeded its daily or monthly limit. The original account is **disabled for 24 hours**. Do not resubmit the payout to that account during this period. Ask the user to provide a different bank card or wait until the account limit resets before resubmitting. |
+| 1014 | Configuration error. Please contact the Operations team for assistance. | **[Unlimited retries]** This error usually occurs when you retry a payout with incorrect settings. Ask the Operations team to verify the configuration before resubmitting the payout. |
+| 1016 | Recipient account error. Please contact the user to verify the account details or account type before retrying. | **[Up to 5 retries]** The recipient account details are incorrect, the account type does not match, or the recipient's bank could not credit the account. Verify the recipient account details before resubmitting the payout. Retry once per hour, **up to 5 times**. |
+| 1017 | Account number error. Please verify the account details or change to another card (preferably CLABE) and retry. The account is disabled for 24 hours. | **[No retries – account disabled for 24 hours]** The user's account may be restricted, or the account details may not match the user's verified identity. Verify the account details or use a different bank card. A CLABE account is preferred. The original account is **disabled for 24 hours**. Do not resubmit the payout to that account during this period. |
+| 9999 | Others | **[Unlimited retries]** The cause of the failure is still unknown. This usually happens when the payment provider reports a new failure reason or returns an empty response. You can resubmit the payout later. |
 
 ### Callback Response
 
